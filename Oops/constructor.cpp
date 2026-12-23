@@ -44,9 +44,9 @@ void student::input()
     cin >> *marks;
     cout << "Enter grade:";
     cin >> grade;
+    cin.ignore();
     cout << "Enter college name:";
     getline(cin, *college);
-    cout << endl;
     cout << "Enter address:";
     getline(cin, *address);
 }
