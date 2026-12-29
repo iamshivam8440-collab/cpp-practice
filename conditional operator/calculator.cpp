@@ -1,6 +1,7 @@
 // Build a calculator using an operator character and switch.
 #include <iostream>
 #include <stdlib.h>
+#include <exception> 
 using namespace std;
 void input(int &, int &);
 void input(int &a, int &b)
@@ -41,14 +42,17 @@ int main()
             cout << "Multiplication of " << num1 << " and " << num2 << " = " << num1 * num2 << endl;
             break;
         case 4:
-            cout << "Division" << endl;
-            if (num2 == 0)
+            try
+            {
+                if (num2 == 0)
+                {
+                    throw num2;
+                }
+                cout << "Division of " << num1 << " and " << num2 << " = " << num1 / num2 << endl;
+            }
+            catch (int x)
             {
                 cout << "Division not possible" << endl;
-            }
-            else
-            {
-                cout << "Division of " << num1 << " and " << num2 << " = " << num1 / num2 << endl;
             }
             break;
         case 5:

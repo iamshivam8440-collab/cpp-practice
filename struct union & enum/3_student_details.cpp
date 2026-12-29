@@ -29,10 +29,12 @@ void i_student(struct student s[3])
         cin >> s[i].course;
         cout << "Enter sem:";
         cin >> s[i].sem;
+        cin.ignore();
         cout << "Enter college:";
         getline(cin, s[i].college);
         cout << "Enter mob no:";
         cin >> s[i].mob;
+        cin.ignore();
         cout << "Enter address:";
         getline(cin, s[i].address);
         cout << endl;

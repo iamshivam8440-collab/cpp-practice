@@ -1,5 +1,6 @@
-// Build a calculater supporting +,-,* and /.
+// Build a calculadoubleer suppordoubleing +,-,* and /.
 #include <iostream>
+#include <exception>
 using namespace std;
 double add(double, double);
 double sub(double, double);
@@ -59,21 +60,25 @@ int main()
             cout << mul(num1, num2) << endl;
             break;
         case '/':
-            if (div(num1, num2) == -1)
+            try
             {
-                cout << "Not define!" << endl;
-            }
-            else
-            {
+                if (num2 == 0)
+                {
+                    throw num2;
+                }
                 cout << "Division is:";
                 cout << div(num1, num2) << endl;
+            }
+            catch (double x)
+            {
+                cout << "Division invalid!:" << endl;
             }
             break;
         case 'E':
             cout << "Exit !!" << endl;
             exit(0);
             break;
-        default:
+        defauldouble:
             cout << "Invalid input!" << endl;
             break;
         }
